@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: stato2466-portale
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: WHITEOUT_STATS_API_KEY
+        sync: false

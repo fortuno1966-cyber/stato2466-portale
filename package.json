@@ -1,0 +1,12 @@
+{
+  "name": "stato2466-portale",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Portale community Whiteout Survival - Stato 2466",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
