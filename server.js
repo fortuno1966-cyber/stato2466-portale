@@ -9,12 +9,6 @@ const PORT = Number(process.env.PORT || 8080);
 const API_KEY = process.env.WHITEOUT_STATS_API_KEY || "";
 const API_BASE = "https://api.whiteoutstats.com/v1";
 const STATE_ID = 2466;
-const ALLIANCES = {
-  AIX: "Apex",
-  NRT: "The North",
-  RFA: "Risen from Ashes",
-  IMT: "MisfitToys"
-};
 const cache = new Map();
 const TTL = 5 * 60 * 1000;
 
@@ -46,18 +40,18 @@ const root = __dirname;
 http.createServer(async (req,res) => {
   const u = new URL(req.url, "http://localhost");
   try {
-    if (u.pathname === "/api/health") return send(res,200,{ok:true,apiConfigured:!!API_KEY,state:STATE_ID,alliances:Object.keys(ALLIANCES)});
+    if (u.pathname === "/api/health") return send(res,200,{ok:true,apiConfigured:!!API_KEY,state:STATE_ID,alliances:"dynamic"});
     if (u.pathname === "/api/state") return send(res,200,await api(`/states/${STATE_ID}`));
-    if (u.pathname === "/api/ranks") {
-      const board = u.searchParams.get("board") || "personal_power";
-      const limit = Math.min(100, Math.max(1, Number(u.searchParams.get("limit") || 50)));
+    if (u.pathname === "/api/ranks" || u.pathname === "/api/alliance-ranks") {
+      const defaultBoard = u.pathname === "/api/alliance-ranks" ? "alliance_power" : "personal_power";
+      const board = u.searchParams.get("board") || defaultBoard;
+      const limit = Math.min(100, Math.max(1, Number(u.searchParams.get("limit") || (defaultBoard === "alliance_power" ? 20 : 50))));
       return send(res,200,await api(`/states/${STATE_ID}/ranks?board=${encodeURIComponent(board)}&limit=${limit}`));
     }
     const a = u.pathname.match(/^\/api\/alliances\/([A-Za-z0-9]+)$/);
     if (a) {
       const tag = a[1];
-      if (!ALLIANCES[tag]) return send(res,404,{ok:false,message:"Alleanza non prevista nel portale"});
-      return send(res,200,await api(`/alliances/${STATE_ID}/${tag}?include=info,roster&wait=20`));
+      return send(res,200,await api(`/alliances/${STATE_ID}/${tag}?include=roster&wait=20`));
     }
     const p = u.pathname.match(/^\/api\/players\/(\d+)$/);
     if (p) {
