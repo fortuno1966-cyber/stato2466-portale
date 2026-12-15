@@ -275,6 +275,25 @@ header, .modal, .toast { -webkit-backdrop-filter: none !important; backdrop-filt
 @media (max-width: 760px) {
   .panel, .ally, .profile, .modal { box-shadow: 0 5px 16px #0006 !important; }
 }
+
+/* VERSIONE 18 — SOLO PRESENTAZIONE MOBILE. Nessuna regola desktop viene sovrascritta. */
+@media (max-width: 700px) {
+  .hero { aspect-ratio: 2 / 3 !important; height: auto !important; min-height: 0 !important; max-height: 690px !important; margin: 12px auto 18px !important; border-radius: 16px !important; background: #041322 !important; }
+  .hero:before { content: "" !important; inset: 0 !important; background: linear-gradient(0deg, #020b17f2 0%, #020b17a8 28%, transparent 58%), url("state2466-hero-mobile.webp?v=18") center center / cover no-repeat !important; filter: none !important; transform: none !important; animation: none !important; }
+  .heroContent { display: block !important; position: absolute !important; inset: auto 0 0 0 !important; z-index: 3 !important; max-width: 100% !important; padding: 18px 16px 16px !important; }
+  .heroContent .eyebrow { font-size: 9px !important; letter-spacing: .18em !important; }
+  .hero h1 { font-size: clamp(29px, 8.5vw, 40px) !important; line-height: .96 !important; margin: 7px 0 !important; }
+  .hero p { font-size: 11px !important; line-height: 1.4 !important; margin: 7px 0 0 !important; max-width: 100% !important; }
+  .hero .actions { display: flex !important; flex-wrap: wrap !important; gap: 7px !important; margin-top: 11px !important; }
+  .hero .btn { font-size: 8px !important; padding: 8px 9px !important; letter-spacing: .03em !important; }
+  .heroHotspots { display: none !important; }
+}
+@media (max-width: 380px) {
+  .hero { aspect-ratio: 2 / 3 !important; }
+  .heroContent { padding: 15px 12px 13px !important; }
+  .hero h1 { font-size: 29px !important; }
+  .hero .btn { font-size: 7px !important; padding: 7px 7px !important; }
+}
 </style></head><body>
 <header><div class="brand"><div class="crest">❄</div><div>STATE 2466<small>THE FROZEN FRONTIER · BY FORTUNO</small></div></div><div class="headright"><span class="live" id="connection">CONNECTING</span><select class="lang" id="language" aria-label="Language"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="tr">🇹🇷 Türkçe</option><option value="pl">🇵🇱 Polski</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option><option value="zh">🇨🇳 中文</option><option value="ko">🇰🇷 한국어</option></select></div></header>
 <div class="wrap"><section class="hero"><div class="heroContent"><div class="eyebrow" data-i="eyebrow">A COMMUNITY UNITED BY ICE</div><h1>THE FROZEN<br><span>FRONTIER</span></h1><p data-i="intro">Il punto d'incontro dello Stato 2466. Alleanze, giocatori, classifiche e territorio in un unico portale.</p><div class="actions"><button class="btn" onclick="document.getElementById('allianceSection').scrollIntoView({behavior:'smooth'})" data-i="explore">ESPLORA LE ALLEANZE</button><button class="btn secondary" onclick="openMap()" data-i="map">MAPPA DELLO STATO</button></div></div><div class="heroHotspots"><button type="button" class="heroHotspot exploreHotspot" aria-label="Esplora le alleanze" onclick="document.getElementById('allianceSection').scrollIntoView({behavior:'smooth'})"></button><button type="button" class="heroHotspot mapHotspot" aria-label="Apri la mappa dello Stato" onclick="openMap()"></button></div></section>
