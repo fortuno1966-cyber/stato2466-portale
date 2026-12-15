@@ -62,6 +62,11 @@ const server=http.createServer(async(req,res)=>{
       const limit=Math.min(100,Math.max(1,Number.parseInt(u.searchParams.get('limit')||'50',10)||50));
       return send(res,200,await upstream(`/states/${STATE_ID}/ranks?board=${encodeURIComponent(board)}&limit=${limit}`,180000));
     }
+    if (u.pathname==='/api/facilities') return send(res,200,await upstream(`/states/${STATE_ID}/facilities`,120000));
+    if (u.pathname==='/api/svs-history') return send(res,200,await upstream(`/states/${STATE_ID}/svs/history`,600000));
+    if (u.pathname==='/api/usage') return send(res,200,await upstream('/usage',30000));
+    const facility=u.pathname.match(/^\/api\/facilities\/(\d+)$/);
+    if (facility) { const id=Number(facility[1]); if(id<22||id>95) throw fail(400,'INVALID_FACILITY','ID struttura non valido.'); return send(res,200,await upstream(`/states/${STATE_ID}/facilities/${id}?wait=5`,60000)); }
     const alliance=u.pathname.match(/^\/api\/alliances\/([^/]+)$/);
     if (alliance) {
       const tag=decodeURIComponent(alliance[1]);
