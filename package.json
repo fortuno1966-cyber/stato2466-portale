@@ -1,8 +1,8 @@
 {
-  "name": "stato2466-portale",
-  "version": "1.0.0",
+  "name": "state-2466-community-portal",
+  "version": "9.2.0",
   "private": true,
-  "description": "Portale community Whiteout Survival - Stato 2466",
+  "description": "The Frozen Frontier — State 2466 community portal by FORTUNO",
   "scripts": {
     "start": "node server.js"
   },
