@@ -1,0 +1,13 @@
+THE FROZEN FRONTIER — VERSIONE 22
+
+Partenza: V21 (Top 100 fix).
+
+Novità:
+- Caricamento directory alleanze dallo state selezionato tramite board alliance_power (massimo 100 voci restituite dalla fonte).
+- Filtro per nome/tag e selezione dell’alleanza; analisi del roster.
+- Ricerca nickname nei giocatori della Top 100 caricata e nel roster dell’alleanza consultata.
+- Click sui nickname nella Top 100 e nel roster per aprire il profilo Whiteout Stats senza inserire ID manualmente.
+
+Nota: Whiteout Stats espone roster per tag e classifiche limitate; non viene dichiarata una ricerca globale di tutti i giocatori dello Stato.
+
+Deploy: sostituire index.html nel repository GitHub. server.js e variabile segreta WHITEOUT_STATS_API_KEY non vanno modificati. Non pubblicare prima dei test locali e dell’approvazione.

@@ -1,0 +1,19 @@
+THE FROZEN FRONTIER — VERSION 23
+CREATED BY FORTUNO
+
+Base: V22 INTELLIGENCE SEARCH.
+
+V23 usability updates:
+- Added a hide/show control for the Top 100 table.
+- Added a visible CHIUDI SCHEDA control to alliance intelligence results.
+- Added a visible CHIUDI SCHEDA control to nickname search results.
+- Added a visible CHIUDI SCHEDA control to manual player profiles.
+- Added a visible CHIUDI SCHEDA control to the SvS live summary.
+- Closing a result restores its neutral prompt; it does not delete source data or alter API calls.
+- New searches continue to replace the previous result in the same result panel.
+- Added mobile-friendly styling for close controls.
+
+Deployment:
+Upload the contents of this ZIP to the existing Render service only after local review.
+Do not expose WHITEOUT_STATS_API_KEY in index.html. Keep the key in Render Environment Variables.
+This package has not been deployed to Render.

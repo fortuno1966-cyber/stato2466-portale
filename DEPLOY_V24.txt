@@ -1,0 +1,19 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 24
+CREATED BY FORTUNO
+
+Base: VERSION 23.
+
+V24 — PANNELLI INTELLIGENCE RICHIUDIBILI
+- CHIUDI SCHEDA ora nasconde davvero il contenuto lungo del pannello e lascia un controllo compatto MOSTRA SCHEDA.
+- I dati del pannello restano conservati in memoria e vengono ripristinati quando si riapre la scheda.
+- Applicato a risultati Intelligence Alleanze/roster, ricerca nickname, profilo giocatore manuale e riepilogo SvS Live.
+- Aggiunti controlli NASCONDI/MOSTRA per la classifica punti SvS Live e per lo Storico SvS.
+- La Top 100 mantiene il proprio controllo NASCONDI/MOSTRA CLASSIFICA.
+- Una nuova ricerca riapre automaticamente il relativo pannello e aggiorna i risultati.
+- Nessuna modifica agli endpoint API, alla chiave WHITEOUT_STATS_API_KEY, alle fonti o ai dati.
+- Grafica generale, navigazione, traduzioni e immagini mantenute dalla V23.
+
+PUBBLICAZIONE
+Caricare i file di questo archivio nel repository GitHub stato2466-portale, branch main, sostituendo i file omonimi. Poi eseguire Commit changes. Render effettuerà il deploy automatico se collegato al repository.
+Non inserire la chiave API nei file: deve restare nella variabile segreta WHITEOUT_STATS_API_KEY su Render.
+Questa versione non è stata pubblicata su GitHub o Render.

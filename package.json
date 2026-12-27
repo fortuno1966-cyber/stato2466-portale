@@ -1,8 +1,8 @@
 {
   "name": "state-2466-community-portal",
-  "version": "20.0.0",
+  "version": "24.0.0",
   "private": true,
-  "description": "The Frozen Frontier — State 2466 community portal by FORTUNO · SVS Intelligence 2466 vs 2486",
+  "description": "The Frozen Frontier — State 2466 community portal by FORTUNO · SVS Intelligence 2466 vs 2486 · V24 collapsible panels",
   "scripts": {
     "start": "node server.js"
   },
