@@ -1,0 +1,11 @@
+THE FROZEN FRONTIER — STATE 2466
+VERSIONE 21 — CORREZIONE TOP 100 / RANKINGS
+
+Correzione: Whiteout Stats restituisce le classifiche dentro boards[].rows.
+La versione precedente leggeva solo rows/ranks al livello principale e quindi
+mostrava una tabella vuota anche quando l’API restituiva correttamente i 100 giocatori.
+La funzione condivisa di lettura delle classifiche ora riconosce anche boards[].rows,
+per la Top 100 Intelligence e per le classifiche dello Stato.
+
+Distribuzione: sostituire index.html nel repository GitHub e attendere il deploy Render.
+Non modificare server.js e non inserire la chiave API nel repository.
