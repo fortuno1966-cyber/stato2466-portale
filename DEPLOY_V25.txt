@@ -1,0 +1,14 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 25
+CREATED BY FORTUNO
+
+Base: V24.
+
+V25 — CORREZIONE PANNELLI PRINCIPALI
+- Roster dell’alleanza (es. IMT, 61 membri): aggiunto comando MOSTRA ROSTER / NASCONDI ROSTER.
+- Classifiche dello Stato (Top 100): aggiunto comando MOSTRA TOP 100 / NASCONDI TOP 100.
+- Entrambi i pannelli sono chiusi all’apertura per ridurre lo scorrimento; si aprono indipendentemente.
+- La chiusura nasconde solo la visualizzazione: non cancella i dati né modifica le richieste API.
+- Filtri e selettori restano disponibili nell’intestazione.
+
+Pubblicazione: caricare i contenuti di questo ZIP nel repository GitHub stato2466-portale, branch main, sostituendo i file omonimi. Poi attendere il deploy automatico su Render e verificare il sito.
+Non pubblicato da questa procedura.

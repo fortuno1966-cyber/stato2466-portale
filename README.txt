@@ -16,3 +16,5 @@ WoSTime resta indicato come fonte web indipendente: non viene dichiarata un’in
 
 Avvio locale: npm install && npm start
 Pubblicazione: sostituire i file del repository GitHub con quelli di questo pacchetto e fare commit su main. Render eseguirà il deploy automatico se collegato al repository.
+
+Versione 25: roster alleanza e Top 100 sono pannelli indipendenti richiudibili; entrambi chiusi all’apertura per una consultazione più rapida.
