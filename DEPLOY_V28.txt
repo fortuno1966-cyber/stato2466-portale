@@ -1,0 +1,18 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 28
+CREATED BY FORTUNO
+
+Base: V27.
+
+Changes:
+1. Diplomacy & Community: the four existing cards now expand/collapse on click/tap, with keyboard-accessible summaries. The content is still marked as awaiting verified community information.
+2. API health: a temporary upstream error (such as Cloudflare 525) is no longer mislabeled as an invalid API key; periodic checks retry the source and allow recovery without reloading the page.
+3. WoSTime: link points to the official State directory for manual comparison of States 2466 and 2486. No undocumented API or scraping is used.
+4. All V20–V27 changes are retained. No API route or secret setting has been removed.
+
+Before deployment:
+- Run the local checks and review desktop/mobile layouts.
+- Upload the ZIP contents to the repository root only after approval.
+- Keep WHITEOUT_STATS_API_KEY exclusively in Render Environment Variables.
+- Do not publish this package until the user approves.
+
+Not deployed.

@@ -72,18 +72,25 @@ const server=http.createServer(async(req,res)=>{
       }
       if (tail==='svs/history') return send(res,200,await upstream(`/states/${kid}/svs/history`,600000));
       if (tail==='facilities') return send(res,200,await upstream(`/states/${kid}/facilities`,120000));
+      const facilityDetail=tail.match(/^facilities\/(\d+)$/);
+      if (facilityDetail) { const id=Number(facilityDetail[1]); if(id<22||id>95) throw fail(400,'INVALID_FACILITY','ID struttura non valido.'); return send(res,200,await upstream(`/states/${kid}/facilities/${id}?wait=5`,60000)); }
+      if (tail==='events') return send(res,200,await upstream(`/states/${kid}/events`,300000));
       if (tail==='ranks') {
         const board=u.searchParams.get('board')||'personal_power';
         if (!/^[a-z0-9_]{2,40}$/i.test(board)) throw fail(400,'INVALID_BOARD','Classifica richiesta non valida.');
         const limit=Math.min(100,Math.max(1,Number.parseInt(u.searchParams.get('limit')||'100',10)||100));
         return send(res,200,await upstream(`/states/${kid}/ranks?board=${encodeURIComponent(board)}&limit=${limit}`,180000));
       }
+      const allianceStats=tail.match(/^alliances\/([^/]+)\/stats$/);
+      if (allianceStats) { const tag=decodeURIComponent(allianceStats[1]); if(!safeTag(tag)) throw fail(400,'INVALID_ALLIANCE_TAG','Tag alleanza non valido.'); return send(res,200,await upstream(`/alliances/${kid}/${encodeURIComponent(tag)}/stats`,60000)); }
       const a=tail.match(/^alliances\/([^/]+)$/);
       if (a) {
         const tag=decodeURIComponent(a[1]);
         if (!safeTag(tag)) throw fail(400,'INVALID_ALLIANCE_TAG','Tag alleanza non valido.');
         return send(res,200,await upstream(`/alliances/${kid}/${encodeURIComponent(tag)}?include=info,roster&wait=20`,60000));
       }
+      const playerStats=tail.match(/^players\/(\d+)\/stats$/);
+      if (playerStats) { const idType=u.searchParams.get('id_type')||'chief_id'; if(!['chief_id','uid'].includes(idType)) throw fail(400,'INVALID_ID_TYPE','Tipo ID giocatore non valido.'); const q=new URLSearchParams(); if(idType==='uid')q.set('id_type','uid'); q.set('wait','20'); return send(res,200,await upstream(`/players/${playerStats[1]}/stats?${q.toString()}`,60000)); }
       const pl=tail.match(/^players\/(\d+)$/);
       if (pl) {
         const idType=u.searchParams.get('id_type')||'chief_id';

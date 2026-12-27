@@ -1,0 +1,16 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 29
+CREATED BY FORTUNO
+
+Base: V28.
+
+Changes:
+1. Events & Announcements: added an official calendar loader for State 2466 using the existing secure Whiteout Stats API proxy endpoint /api/states/2466/events.
+2. Event names, categories and published date lines are displayed only when returned by the source. Empty results and Frosty-required errors are handled explicitly.
+3. Event loader labels/messages are translated in all 11 languages.
+4. V28 changes and all V20–V27 features remain included.
+
+SECURITY / DEPLOY
+- Keep WHITEOUT_STATS_API_KEY exclusively in Render Environment Variables.
+- Do not upload secrets to GitHub.
+- Run the local checks and review desktop/mobile before deployment.
+- Not deployed.

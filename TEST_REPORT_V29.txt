@@ -1,0 +1,20 @@
+THE FROZEN FRONTIER — V29 — LOCAL TEST REPORT
+
+PASSED
+- Node syntax check: server.js.
+- Inline JavaScript syntax check: index.html.
+- HTML structure check: 11 language options, four expandable Diplomacy & Community cards, and the official Events calendar control/result area.
+- All eight Events calendar text keys verified in all 11 languages.
+- Event rendering tested with a mocked Whiteout Stats categories/events response.
+- Frosty-required fallback tested with a simulated frosty_required response.
+- API health status handling tested for linked API, missing key, invalid key, and upstream 525 outage.
+- Mocked local HTTP checks previously passed for the existing API routes: state, rankings, alliances, rosters, player profiles/stats, facilities, events, and SvS routes.
+- ZIP integrity checked after packaging.
+
+NOT CLAIMED AS TESTED
+- Live Whiteout Stats data and real Frosty entitlement. The private key is not included in this archive and is not accessed here.
+- Real PC and smartphone visual acceptance. Responsive CSS and layout structure were retained; the final visual review should be done in the user's browser before deployment.
+- GitHub upload or Render deployment. Neither has been performed.
+
+SECURITY
+- WHITEOUT_STATS_API_KEY is not included. Keep it only in Render Environment Variables.

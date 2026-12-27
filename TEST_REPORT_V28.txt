@@ -1,0 +1,18 @@
+THE FROZEN FRONTIER — V28 — LOCAL TEST REPORT
+
+Passed:
+- Node syntax check: server.js.
+- Inline browser JavaScript syntax check: index.html.
+- HTML structure check: 11 language options and four accessible expandable Diplomacy & Community cards.
+- Required hide/show panels found for roster, Top 100, Intelligence rankings, SvS history, and live SvS rankings.
+- ZIP integrity check.
+- Local mocked HTTP checks passed for health, state data, player rankings, alliance rankings, alliance roster and stats, player profile and stats, facilities and facility detail, events, SvS matchup, scores, ranks, and history.
+- Simulated upstream Cloudflare 525 response correctly remains distinct from missing/invalid API key; frontend health labels were tested for source outage, invalid key, linked API, and missing key.
+
+Not claimed as tested:
+- Live Whiteout Stats data, because this package does not contain or access the private Render API key and the upstream service may be temporarily unavailable.
+- Real device visual acceptance on the user's PC and phone. The existing responsive styles were retained; final visual review should happen in the user's browser before deployment.
+- GitHub upload or Render deployment. Neither has been performed.
+
+Security:
+- WHITEOUT_STATS_API_KEY is not included in this archive. Keep it only in Render Environment Variables.

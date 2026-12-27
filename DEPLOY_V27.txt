@@ -1,0 +1,17 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 27
+CREATED BY FORTUNO
+
+Base: VERSION 26.
+
+MODIFICHE
+- Player Intelligence mostra coordinate X/Y quando presenti nel profilo Whiteout Stats.
+- Player Intelligence richiede anche /players/{id}/stats e visualizza la ripartizione della potenza (truppe, edifici, ricerca, eroi/equipaggiamento, equipaggiamento capo, charm, animali, esperti).
+- Se le statistiche aggiuntive non sono disponibili, il profilo base continua a essere visualizzato.
+- Proxy multi-Stato: aggiunti endpoint per stats giocatore, stats alleanza, eventi e dettaglio singola struttura.
+- Nessuna modifica alla chiave o alla configurazione segreta Render.
+
+SICUREZZA E DEPLOY
+- Non inserire WHITEOUT_STATS_API_KEY in index.html, server.js o GitHub.
+- La chiave resta solo in Render Environment Variables.
+- Questa versione NON è stata pubblicata.
+- Prima del deploy verificare sintassi, ZIP e test locali; poi sostituire i file omonimi nel repository collegato, branch main, e attendere Deploy Live.
