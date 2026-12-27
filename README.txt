@@ -1,15 +1,10 @@
-THE FROZEN FRONTIER — STATE 2466 — BY FORTUNO
-VERSIONE 14 — SOLO AGGIORNAMENTO GRAFICO DELL'IMMAGINE HERO
+THE FROZEN FRONTIER — STATE 2466 — VERSION 20
+CREATED BY FORTUNO
 
-Questa versione mantiene struttura, contenuti, dati, API, server, profili giocatore,
-alleanze, classifiche, roster, strumenti e collegamenti della versione precedente.
+Base: versione 19 (la versione 18 resta backup separato).
+Nuova sezione INTELLIGENCE SVS: confronto multi-stato 2466/2486, profili stato, Top 100 giocatori e alleanze, analisi alleanze e roster, ricerca profilo giocatore per Chief ID/UID, storico SvS e pannelli opzionali SvS live/classifiche punti.
+Server: endpoint dinamici /api/states/:id con convalida ID, tag, board e parametri SvS; endpoint precedenti mantenuti per retrocompatibilità.
+La chiave WHITEOUT_STATS_API_KEY deve restare configurata esclusivamente come variabile d’ambiente su Render. Non inserirla nel codice client. Le funzioni SvS live e le classifiche punti possono richiedere una chiave Frosty; lo storico SvS resta disponibile con una chiave standard.
+WoSTime è indicato come fonte web indipendente da consultare; non viene dichiarata un’integrazione API non verificata.
 
-Unica modifica visiva richiesta:
-- nuova immagine statica Gen 10 con Gregory, Blanchette e Freya;
-- immagine centrata nel riquadro principale, senza movimento avanti/indietro;
-- nessuna modifica alle altre sezioni o funzionalità.
-
-PUBBLICAZIONE
-Caricare nel repository tutti i file di questa cartella, mantenendo la struttura.
-Non sostituire soltanto index.html: la nuova immagine si chiama state2466-hero.png
-e deve essere caricata insieme agli altri file.
+Avvio locale: npm install && npm start

@@ -54,6 +54,49 @@ const server=http.createServer(async(req,res)=>{
       try { await upstream('/usage',30000); return send(res,200,{ok:true,apiConfigured:true,apiValid:true,state:STATE_ID,provider:'Whiteout Stats'}); }
       catch (e) { return send(res,200,{ok:true,apiConfigured:true,apiValid:false,apiError:e.code||'API_KEY_INVALID',state:STATE_ID,provider:'Whiteout Stats'}); }
     }
+    // Multi-state intelligence endpoints. State IDs are strictly numeric and bounded.
+    const stateRoute=u.pathname.match(/^\/api\/states\/(\d+)(?:\/(.*))?$/);
+    if (stateRoute) {
+      const kid=Number(stateRoute[1]), tail=stateRoute[2]||'';
+      if (!Number.isInteger(kid) || kid<1 || kid>9999) throw fail(400,'INVALID_STATE_ID','ID Stato non valido.');
+      if (!tail) return send(res,200,await upstream(`/states/${kid}`,180000));
+      if (tail==='svs') return send(res,200,await upstream(`/states/${kid}/svs`,60000));
+      if (tail==='svs/scores') return send(res,200,await upstream(`/states/${kid}/svs/scores`,30000));
+      if (tail==='svs/ranks') {
+        const type=u.searchParams.get('type')||'players', phase=u.searchParams.get('phase')||'overall', scope=u.searchParams.get('scope')||'state';
+        if (!['players','alliances'].includes(type)) throw fail(400,'INVALID_SVS_TYPE','Tipo classifica SvS non valido.');
+        if (!/^(overall|day_[1-5])$/.test(phase)) throw fail(400,'INVALID_SVS_PHASE','Fase SvS non valida.');
+        if (!['state','pair'].includes(scope)) throw fail(400,'INVALID_SVS_SCOPE','Ambito classifica SvS non valido.');
+        const limit=Math.min(100,Math.max(1,Number.parseInt(u.searchParams.get('limit')||'100',10)||100));
+        return send(res,200,await upstream(`/states/${kid}/svs/ranks?type=${type}&phase=${phase}&scope=${scope}&limit=${limit}`,30000));
+      }
+      if (tail==='svs/history') return send(res,200,await upstream(`/states/${kid}/svs/history`,600000));
+      if (tail==='facilities') return send(res,200,await upstream(`/states/${kid}/facilities`,120000));
+      if (tail==='ranks') {
+        const board=u.searchParams.get('board')||'personal_power';
+        if (!/^[a-z0-9_]{2,40}$/i.test(board)) throw fail(400,'INVALID_BOARD','Classifica richiesta non valida.');
+        const limit=Math.min(100,Math.max(1,Number.parseInt(u.searchParams.get('limit')||'100',10)||100));
+        return send(res,200,await upstream(`/states/${kid}/ranks?board=${encodeURIComponent(board)}&limit=${limit}`,180000));
+      }
+      const a=tail.match(/^alliances\/([^/]+)$/);
+      if (a) {
+        const tag=decodeURIComponent(a[1]);
+        if (!safeTag(tag)) throw fail(400,'INVALID_ALLIANCE_TAG','Tag alleanza non valido.');
+        return send(res,200,await upstream(`/alliances/${kid}/${encodeURIComponent(tag)}?include=info,roster&wait=20`,60000));
+      }
+      const pl=tail.match(/^players\/(\d+)$/);
+      if (pl) {
+        const idType=u.searchParams.get('id_type')||'chief_id';
+        if (!['chief_id','uid'].includes(idType)) throw fail(400,'INVALID_ID_TYPE','Tipo ID giocatore non valido.');
+        const include=u.searchParams.get('include')||'base,heroes,ranks,chief_gear,troops';
+        const allowed=new Set(['base','heroes','ranks','chief_gear','troops']);
+        const parts=include.split(',').map(x=>x.trim()).filter(Boolean);
+        if (!parts.length||parts.some(x=>!allowed.has(x))) throw fail(400,'INVALID_INCLUDE','Sezioni profilo richieste non valide.');
+        const q=new URLSearchParams({include:parts.join(','),wait:'20'}); if(idType==='uid')q.set('id_type','uid');
+        return send(res,200,await upstream(`/players/${pl[1]}?${q.toString()}`,60000));
+      }
+      throw fail(404,'UNKNOWN_STATE_ENDPOINT','Endpoint Intelligence non riconosciuto.');
+    }
     if (u.pathname==='/api/state') return send(res,200,await upstream(`/states/${STATE_ID}`,180000));
     if (u.pathname==='/api/alliance-ranks' || u.pathname==='/api/ranks') {
       const fallback=u.pathname.endsWith('alliance-ranks')?'alliance_power':'personal_power';

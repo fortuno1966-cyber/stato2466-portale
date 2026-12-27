@@ -1,0 +1,20 @@
+THE FROZEN FRONTIER — VERSION 20 — DEPLOY NOTES
+
+IMPORTANT
+- Keep WHITEOUT_STATS_API_KEY configured only in Render Environment Variables.
+- Do not add the API key to any file in this package or to GitHub.
+- Do not change or remove the existing Render environment variable.
+
+DEPLOY THROUGH THE CONNECTED GITHUB REPOSITORY
+1. Extract this ZIP on your computer.
+2. Open the repository connected to Render: fortuno1966-cyber/stato2466-portale, branch main.
+3. Upload/replace the CONTENTS of this ZIP at the repository root (not the enclosing folder).
+4. Commit the changes to main.
+5. Render should start an automatic deploy. Wait for Deploy succeeded / Live.
+6. Verify /api/health and /api/usage, then open the portal and test INTELLIGENCE SVS.
+
+Files included: index.html, server.js, package.json, render.yaml, README.txt, .gitignore,
+state2466-hero.webp, state2466-hero-mobile.webp, and this note.
+
+This package has been syntax-checked and its ZIP integrity verified. API route tests were
+performed locally using mock upstream responses; live data endpoints must be verified after deployment.
