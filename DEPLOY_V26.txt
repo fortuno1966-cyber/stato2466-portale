@@ -1,0 +1,16 @@
+THE FROZEN FRONTIER — STATE 2466 — VERSION 26
+CREATED BY FORTUNO
+
+Base: VERSION 25.
+
+V26 — ARCHIVIO SVS RICHIUDIBILE
+- Lo storico SvS principale ora è chiuso inizialmente per non allungare la pagina.
+- MOSTRA STORICO / NASCONDI STORICO permette di aprire e richiudere riepiloghi e tabella.
+- CARICA STORICO apre automaticamente il pannello e aggiorna i dati, mantenendo il comportamento precedente.
+- Etichette del comando tradotte nelle 11 lingue del portale.
+- La sezione Diplomazia e Comunità resta informativa: le quattro schede sono segnaposto in attesa di dati verificati dalla community, non pulsanti interattivi.
+- Tutte le modifiche V20, V21, V22, V23, V24 e V25 sono conservate; nessuna modifica a server.js, API, chiave segreta, roster o Top 100.
+
+PUBBLICAZIONE
+Questa versione non è stata pubblicata su GitHub o Render. Prima della pubblicazione, sostituire i file omonimi nel repository collegato e verificare il deploy.
+Non inserire WHITEOUT_STATS_API_KEY nei file o nel frontend: mantenerla esclusivamente nelle variabili d'ambiente segrete di Render.
