@@ -498,14 +498,25 @@ async function loadEnemyHunt(){
   renderEnemyHunt();
  }catch(e){status.textContent=`Impossibile completare la scansione: ${e.message}`;$('ehMap').innerHTML='<text x="450" y="225" text-anchor="middle">Dati non disponibili</text>'}
 }
+window.enemyHuntSelectedId=null;
+function selectEnemyTarget(id){
+ const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(id));
+ if(!p||p.x==null||p.y==null||p.x===''||p.y===''){
+  $('ehStatus').textContent='Coordinate non disponibili per questo giocatore.';return;
+ }
+ window.enemyHuntSelectedId=String(id);
+ renderEnemyHunt();
+ const card=document.querySelector(`[data-eh-id="${CSS.escape(String(id))}"]`);
+ if(card){card.scrollIntoView({behavior:'smooth',block:'nearest'});}
+}
 function renderEnemyHunt(){
  const q=($('ehSearch').value||'').trim().toLowerCase(),a=$('ehAlliance').value,minPower=Number($('ehMinPower').value||0);
  const all=window.enemyHuntRows||[],rows=all.filter(p=>(!q||`${p.nick_name||p.name||''} ${p.alliance?.abbr||p.alliance_abbr||p.abbr||''}`.toLowerCase().includes(q))&&(!a||(p.alliance?.abbr||p.alliance_abbr||p.abbr)===a)&&Number(p.power??p.score??0)>=minPower);
  const pts=rows.filter(p=>Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&p.x!==''&&p.y!=='');
  const svg=$('ehMap');if(!pts.length){svg.innerHTML='<text x="450" y="225" text-anchor="middle">Nessuna coordinata disponibile per i filtri selezionati</text>'}else{
   const xs=pts.map(p=>Number(p.x)),ys=pts.map(p=>Number(p.y)),xmin=Math.min(...xs),xmax=Math.max(...xs),ymin=Math.min(...ys),ymax=Math.max(...ys),sx=x=>70+(x-(xmin||0))/((xmax-xmin)||1)*760,sy=y=>390-(y-(ymin||0))/((ymax-ymin)||1)*320;
-  svg.innerHTML=`<path d="M70 35V390H830" fill="none" stroke="#718b9b" stroke-width="1"/><text x="80" y="22">X: ${xmin}–${xmax}</text><text x="820" y="420" text-anchor="end">Y: ${ymin}–${ymax}</text>`+pts.map(p=>`<circle cx="${sx(Number(p.x))}" cy="${sy(Number(p.y))}" r="6" fill="#ff806b" stroke="#fff" stroke-width="1"><title>${esc(p.nick_name||p.name||'Player')} · ${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'—')} · X ${p.x} Y ${p.y}</title></circle>`).join('');
+  svg.innerHTML=`<path d="M70 35V390H830" fill="none" stroke="#718b9b" stroke-width="1"/><text x="80" y="22">X: ${xmin}–${xmax}</text><text x="820" y="420" text-anchor="end">Y: ${ymin}–${ymax}</text>`+pts.map(p=>{const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId);return `<g class="eh-map-point" role="button" tabindex="0" aria-label="Seleziona ${esc(p.nick_name||p.name||'Player')} sulla mappa" onclick="selectEnemyTarget('${esc(p._sourceId)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEnemyTarget('${esc(p._sourceId)}')}"><circle cx="${sx(Number(p.x))}" cy="${sy(Number(p.y))}" r="${chosen?12:7}" fill="${chosen?'#39e6ff':'#ff806b'}" stroke="#fff" stroke-width="${chosen?3:1.5}" style="cursor:pointer"><title>${esc(p.nick_name||p.name||'Player')} · ${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'—')} · X ${p.x} Y ${p.y}</title></circle></g>`}).join('');
  }
- $('ehTargets').innerHTML=rows.slice(0,100).map(p=>`<div class="eh-target"><b>${esc(p.nick_name||p.name||'Player')}</b><br><small>${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'Alleanza non indicata')} · ${p.x!=null&&p.y!=null?`X ${esc(p.x)} / Y ${esc(p.y)}`:'Coordinate non disponibili'}</small><br><small>Potenza: ${esc(fmt(p.power??p.score))} · Fornace: ${esc(p.furnace_level??'—')}</small></div>`).join('')||'<div class="muted">Nessun bersaglio corrispondente.</div>';
+ $('ehTargets').innerHTML=rows.slice(0,100).map(p=>{const located=p.x!=null&&p.y!=null&&p.x!==''&&p.y!=='';const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId);return `<button type="button" class="eh-target" data-eh-id="${esc(p._sourceId)}" ${located?'':'disabled'} onclick="selectEnemyTarget('${esc(p._sourceId)}')" style="text-align:left;color:inherit;font:inherit;width:100%;cursor:${located?'pointer':'not-allowed'};opacity:${located?1:.65};${chosen?'border:2px solid #39e6ff;box-shadow:0 0 12px #39e6ff55;':''}"><b>${esc(p.nick_name||p.name||'Player')}</b><br><small>${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'Alleanza non indicata')} · ${located?`X ${esc(p.x)} / Y ${esc(p.y)}`:'Coordinate non disponibili'}</small><br><small>Potenza: ${esc(fmt(p.power??p.score))} · Fornace: ${esc(p.furnace_level??'—')}</small></button>`}).join('')||'<div class="muted">Nessun bersaglio corrispondente.</div>';
 }
 </script></body></html>

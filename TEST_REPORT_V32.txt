@@ -1,0 +1,5 @@
+THE FROZEN FRONTIER V32 – ENEMY HUNT CLICK TO MAP
+
+Correzione: i nomi dei bersagli con coordinate sono ora pulsanti cliccabili. La selezione evidenzia il relativo punto nel grafico tattico. I bersagli senza coordinate restano disabilitati perché non è possibile posizionarli senza dati reali.
+
+La versione parte dal pacchetto V31; non modifica server.js, package.json, render.yaml o le immagini. Test statico da completare prima del deploy live. Nessun commit o deploy eseguito.
