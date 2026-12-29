@@ -128,9 +128,9 @@ const server=http.createServer(async(req,res)=>{
       const rawIds=u.searchParams.get('ids')||'';
       const ids=rawIds.split(',').map(x=>x.trim()).filter(Boolean);
       if (!ids.length || ids.length>50 || ids.some(x=>!/^\d{1,24}$/.test(x))) throw fail(400,'INVALID_PLAYER_IDS','Inserisci da 1 a 50 ID numerici validi.');
-      const idType=u.searchParams.get('id_type')||'chief_id';
-      if (!['chief_id','uid'].includes(idType)) throw fail(400,'INVALID_ID_TYPE','Tipo ID giocatore non valido.');
-      const q=new URLSearchParams({ids:ids.join(','),id_type:idType,include:'base'});
+      // Whiteout Stats bulk lookup accepts the documented ids/include parameters.
+      // Do not forward the portal-only id_type selector to the upstream API.
+      const q=new URLSearchParams({ids:ids.join(','),include:'base'});
       return send(res,200,await upstream(`/players?${q.toString()}`,60000));
     }
     const player=u.pathname.match(/^\/api\/players\/(\d+)$/);
