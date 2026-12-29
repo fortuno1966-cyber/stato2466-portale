@@ -1,0 +1,23 @@
+THE FROZEN FRONTIER — V30 ENEMY HUNT
+Controlli locali eseguiti il 29/12/2026
+
+Base: archivio V29 fornito dall'utente.
+
+Interventi aggiuntivi dopo audit:
+- corretta la ricerca dei profili bulk: ogni profilo viene indicizzato con chief_id, uid e fid, evitando mancate corrispondenze quando la richiesta usa UID;
+- aggiunto collegamento ENEMY HUNT nella navigazione;
+- aggiunto filtro Potenza minima.
+
+Verifiche:
+- sintassi server.js: superata con node --check;
+- sintassi JavaScript inline di index.html: superata con node --check;
+- integrità ZIP: da verificare alla creazione;
+- nessuna modifica alle funzioni preesistenti di V29 intenzionalmente effettuata.
+
+Limiti e collaudo residuo:
+- non è stato eseguito un test live contro Whiteout Stats perché la chiave API è configurata esclusivamente nell'ambiente Render;
+- la scansione iniziale copre al massimo 100 record della classifica scelta, non tutti i giocatori dello Stato 2486;
+- la visualizzazione è un grafico tattico X/Y basato sulle coordinate restituite dall'API, non una riproduzione cartografica completa della mappa di gioco;
+- prima della pubblicazione occorre verificare su Render il formato effettivo della risposta bulk e la copertura coordinate.
+
+Nessun commit GitHub o deploy Render è stato eseguito.

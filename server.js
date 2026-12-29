@@ -123,6 +123,16 @@ const server=http.createServer(async(req,res)=>{
       if (!safeTag(tag)) throw fail(400,'INVALID_ALLIANCE_TAG','Tag alleanza non valido.');
       return send(res,200,await upstream(`/alliances/${STATE_ID}/${encodeURIComponent(tag)}?include=info,roster&wait=20`,60000));
     }
+    // ENEMY HUNT bulk lookup: max 50 verified numeric IDs per request.
+    if (u.pathname==='/api/players') {
+      const rawIds=u.searchParams.get('ids')||'';
+      const ids=rawIds.split(',').map(x=>x.trim()).filter(Boolean);
+      if (!ids.length || ids.length>50 || ids.some(x=>!/^\d{1,24}$/.test(x))) throw fail(400,'INVALID_PLAYER_IDS','Inserisci da 1 a 50 ID numerici validi.');
+      const idType=u.searchParams.get('id_type')||'chief_id';
+      if (!['chief_id','uid'].includes(idType)) throw fail(400,'INVALID_ID_TYPE','Tipo ID giocatore non valido.');
+      const q=new URLSearchParams({ids:ids.join(','),id_type:idType,include:'base'});
+      return send(res,200,await upstream(`/players?${q.toString()}`,60000));
+    }
     const player=u.pathname.match(/^\/api\/players\/(\d+)$/);
     if (player) {
       const idType=u.searchParams.get('id_type')||'chief_id';
