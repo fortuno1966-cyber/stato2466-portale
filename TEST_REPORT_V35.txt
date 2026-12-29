@@ -1,0 +1,17 @@
+THE FROZEN FRONTIER — V35 ENEMY HUNT VIEWPORT FIX
+
+Base: V34 package supplied in the current project workspace.
+Scope: index.html only. server.js, package.json, render.yaml and image assets are preserved.
+
+Changes:
+- Removed viewport clamping so selected targets at coordinate-plot edges can be centered at every zoom level.
+- Extended the SVG background beyond the plotting rectangle to avoid blank exposed areas while centering edge targets.
+- Moved selected-player nickname and X/Y coordinates into a compact information strip outside the map, so it no longer covers the marker.
+- Reduced automatic selection zoom to 5x; manual zoom remains adjustable from 1x to 12x.
+- Kept the existing data retrieval, coordinate recovery, player list and selection handlers intact.
+
+Validation:
+- JavaScript syntax checked with Node.js.
+- ZIP integrity checked.
+- server.js, package.json and render.yaml preserved byte-for-byte from V34.
+- Not live-tested on Render. Verify target centering and marker visibility after deployment.

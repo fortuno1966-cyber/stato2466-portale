@@ -316,7 +316,7 @@ header, .modal, .toast { -webkit-backdrop-filter: none !important; backdrop-filt
 .enemy-hunt{margin-top:22px;border:1px solid #ef7c6570;border-radius:14px;padding:16px;background:linear-gradient(145deg,#17232c,#101820)}
 .enemy-hunt .eh-controls{display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:12px 0}
 .enemy-hunt select,.enemy-hunt input{min-width:145px;max-width:100%;padding:10px;border:1px solid #597080;border-radius:8px;background:#101820;color:#eef6fa}
-.eh-zoom{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.eh-zoom input{flex:1;min-width:120px;accent-color:#39e6ff}.eh-zoom b{min-width:32px;color:#39e6ff}.eh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.eh-stat{padding:9px 12px;border:1px solid #526574;border-radius:9px;min-width:110px}.eh-stat b{display:block;font-size:1.15rem}.eh-map{width:100%;height:460px;min-height:460px;background:radial-gradient(ellipse,#243744,#0d151c);border:1px solid #425766;border-radius:10px;display:block}.eh-map text{font-size:10px;fill:#dcebf3;font-family:Arial,sans-serif}.eh-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px}.eh-target{border:1px solid #506474;border-radius:9px;padding:10px;background:#15222b}.eh-target small{color:#a9bac5}.eh-warn{color:#f5c879;font-size:.88rem;margin-top:8px}
+.eh-zoom{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin:10px 0}.eh-zoom input{flex:1;min-width:120px;accent-color:#39e6ff}.eh-zoom b{min-width:32px;color:#39e6ff}.eh-stats{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}.eh-stat{padding:9px 12px;border:1px solid #526574;border-radius:9px;min-width:110px}.eh-stat b{display:block;font-size:1.15rem}.eh-selected-info{display:none;align-items:center;justify-content:space-between;gap:12px;margin:8px 0;padding:10px 13px;border:1px solid #39e6ff;border-radius:8px;background:linear-gradient(100deg,#06334b,#071b2b);box-shadow:0 0 16px #39e6ff22}.eh-selected-info.active{display:flex}.eh-selected-info b{color:#fff;font-size:14px}.eh-selected-info span{color:#62eaff;font-weight:900;white-space:nowrap}.eh-map{width:100%;height:460px;min-height:460px;background:radial-gradient(ellipse,#243744,#0d151c);border:1px solid #425766;border-radius:10px;display:block;overflow:hidden}.eh-map text{font-size:10px;fill:#dcebf3;font-family:Arial,sans-serif}.eh-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px;margin-top:12px}.eh-target{border:1px solid #506474;border-radius:9px;padding:10px;background:#15222b}.eh-target small{color:#a9bac5}.eh-warn{color:#f5c879;font-size:.88rem;margin-top:8px}
 @media(max-width:600px){.enemy-hunt{padding:11px}.enemy-hunt .eh-controls>*{flex:1 1 100%;width:100%}.eh-stat{flex:1}}
 </style></head><body>
 <header><div class="brand"><div class="crest">❄</div><div>STATE 2466<small>THE FROZEN FRONTIER · BY FORTUNO</small></div></div><div class="headright"><span class="live" id="connection">CONNECTING</span><select class="lang" id="language" aria-label="Language"><option value="it">🇮🇹 Italiano</option><option value="en">🇬🇧 English</option><option value="ru">🇷🇺 Русский</option><option value="tr">🇹🇷 Türkçe</option><option value="pl">🇵🇱 Polski</option><option value="de">🇩🇪 Deutsch</option><option value="fr">🇫🇷 Français</option><option value="es">🇪🇸 Español</option><option value="pt">🇵🇹 Português</option><option value="zh">🇨🇳 中文</option><option value="ko">🇰🇷 한국어</option></select></div></header>
@@ -349,6 +349,7 @@ header, .modal, .toast { -webkit-backdrop-filter: none !important; backdrop-filt
 <div class="eh-stats"><div class="eh-stat"><small>IDENTIFICATI</small><b id="ehTotal">—</b></div><div class="eh-stat"><small>CON COORDINATE</small><b id="ehLocated">—</b></div><div class="eh-stat"><small>SENZA COORDINATE</small><b id="ehMissing">—</b></div></div>
 <div id="ehStatus" class="muted">Premi “CARICA BERSAGLI 2486” per interrogare la classifica e recuperare le coordinate disponibili.</div>
 <div class="eh-zoom"><button class="btn secondary" type="button" onclick="changeEnemyZoom(-1)" aria-label="Riduci zoom">−</button><label for="ehZoom">ZOOM</label><input id="ehZoom" type="range" min="1" max="12" step="1" value="1" oninput="setEnemyZoom(this.value)"><b id="ehZoomValue">1×</b><button class="btn secondary" type="button" onclick="changeEnemyZoom(1)" aria-label="Aumenta zoom">+</button><button class="btn secondary" type="button" onclick="resetEnemyMapView()">MOSTRA TUTTI</button></div>
+<div id="ehSelectedInfo" class="eh-selected-info" aria-live="polite"><b id="ehSelectedName"></b><span id="ehSelectedCoords"></span></div>
 <svg id="ehMap" class="eh-map" viewBox="0 0 900 460" role="img" aria-label="Mappa tattica basata sulle coordinate X e Y restituite dalla fonte"><text x="450" y="225" text-anchor="middle">In attesa dei dati reali</text></svg>
 <div class="eh-warn">Copertura limitata: la prima scansione usa la classifica selezionata (massimo 100 giocatori). Non rappresenta l’intero Stato 2486. Le coordinate mancanti non vengono stimate.</div>
 <div id="ehTargets" class="eh-list"></div>
@@ -505,13 +506,16 @@ window.enemyHuntGeometry=null;
 function applyEnemyMapView(){
  const svg=$('ehMap'),g=window.enemyHuntGeometry,z=Math.max(1,Math.min(12,Number(window.enemyHuntZoom)||1));
  $('ehZoom').value=String(z);$('ehZoomValue').textContent=`${z}×`;
- if(!g){svg.setAttribute('viewBox','0 0 900 460');return;}
+ const info=$('ehSelectedInfo');
  const selected=(window.enemyHuntRows||[]).find(p=>String(p._sourceId)===String(window.enemyHuntSelectedId)&&Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&p.x!==''&&p.y!=='');
- // A selected target is always the optical center of the tactical viewport.
+ if(selected){info.classList.add('active');$('ehSelectedName').textContent=selected.nick_name||selected.name||'Giocatore selezionato';$('ehSelectedCoords').textContent=`X ${selected.x} · Y ${selected.y}`;}
+ else{info.classList.remove('active');$('ehSelectedName').textContent='';$('ehSelectedCoords').textContent='';}
+ if(!g){svg.setAttribute('viewBox','0 0 900 460');return;}
+ // Do not clamp the viewport to the plotting rectangle: edge targets must remain centered.
+ // The SVG background is extended so panning around edge coordinates never exposes blank space.
  const cx=selected?g.sx(Number(selected.x)):450,cy=selected?g.sy(Number(selected.y)):230;
  const w=900/z,h=460/z;
- const x=Math.max(0,Math.min(900-w,cx-w/2)),y=Math.max(0,Math.min(460-h,cy-h/2));
- svg.setAttribute('viewBox',`${x} ${y} ${w} ${h}`);
+ svg.setAttribute('viewBox',`${cx-w/2} ${cy-h/2} ${w} ${h}`);
 }
 function setEnemyZoom(value){window.enemyHuntZoom=Math.max(1,Math.min(12,Number(value)||1));applyEnemyMapView();}
 function changeEnemyZoom(delta){setEnemyZoom(window.enemyHuntZoom+delta);}
@@ -520,7 +524,7 @@ function selectEnemyTarget(id){
  const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(id));
  if(!p||!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y))||p.x===''||p.y===''){$('ehStatus').textContent='Coordinate non disponibili per questo giocatore.';return;}
  window.enemyHuntSelectedId=String(id);
- window.enemyHuntZoom=8;
+ window.enemyHuntZoom=5;
  renderEnemyHunt();
  const card=document.querySelector(`[data-eh-id="${CSS.escape(String(id))}"]`);
  if(card)card.scrollIntoView({behavior:'smooth',block:'nearest'});
@@ -541,12 +545,11 @@ function renderEnemyHunt(){
   const pointMarkup=ordered.map(p=>{
    const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId),x=sx(Number(p.x)),y=sy(Number(p.y)),name=esc(p.nick_name||p.name||'Player'),ally=esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'—');
    return `<g class="eh-map-point" role="button" tabindex="0" aria-label="Seleziona ${name}, X ${p.x}, Y ${p.y}" onclick="selectEnemyTarget('${esc(p._sourceId)}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selectEnemyTarget('${esc(p._sourceId)}')}">
-   ${chosen?`<circle cx="${x}" cy="${y}" r="30" fill="#39e6ff" fill-opacity=".12" stroke="#39e6ff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="17" fill="#39e6ff" fill-opacity=".35" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="5" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="#ff806b" stroke="#fff" stroke-width="1.5"/>`}
+   ${chosen?`<circle cx="${x}" cy="${y}" r="25" fill="#39e6ff" fill-opacity=".12" stroke="#39e6ff" stroke-width="3" stroke-dasharray="5 4"/><circle cx="${x}" cy="${y}" r="12" fill="#39e6ff" fill-opacity=".65" stroke="#fff" stroke-width="3"/><circle cx="${x}" cy="${y}" r="4" fill="#fff"/>`:`<circle cx="${x}" cy="${y}" r="6" fill="#ff806b" stroke="#fff" stroke-width="1.5"/>`}
    <title>${name} · ${ally} · X ${p.x} Y ${p.y}</title>
-   ${chosen?`<g pointer-events="none"><rect x="${Math.max(70,Math.min(680,x-95))}" y="${Math.max(60,y-72)}" width="190" height="48" rx="8" fill="#061a29" stroke="#39e6ff" stroke-width="2"/><text x="${Math.max(165,Math.min(775,x))}" y="${Math.max(79,y-52)}" text-anchor="middle" style="font-size:14px;font-weight:900;fill:#fff">${name.slice(0,24)}</text><text x="${Math.max(165,Math.min(775,x))}" y="${Math.max(96,y-34)}" text-anchor="middle" style="font-size:11px;font-weight:800;fill:#39e6ff">X ${p.x} · Y ${p.y}</text></g>`:''}
    </g>`;
   }).join('');
-  svg.innerHTML=`<defs><filter id="ehGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="0" y="0" width="900" height="460" fill="#0a1720"/>${grid}<rect x="65" y="55" width="770" height="350" fill="none" stroke="#83a9bb" stroke-opacity=".5"/><text x="78" y="34" style="font-size:13px;fill:#b9d8e8">COORDINATE X/Y · ${pts.length} GIOCATORI</text><text x="820" y="438" text-anchor="end" style="font-size:11px;fill:#9dbbca">X ${xmin}–${xmax} · Y ${ymin}–${ymax}</text>${pointMarkup}`;
+  svg.innerHTML=`<defs><filter id="ehGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs><rect x="-5000" y="-5000" width="10000" height="10000" fill="#0a1720"/>${grid}<rect x="65" y="55" width="770" height="350" fill="none" stroke="#83a9bb" stroke-opacity=".5"/><text x="78" y="34" style="font-size:13px;fill:#b9d8e8">COORDINATE X/Y · ${pts.length} GIOCATORI</text><text x="820" y="438" text-anchor="end" style="font-size:11px;fill:#9dbbca">X ${xmin}–${xmax} · Y ${ymin}–${ymax}</text>${pointMarkup}`;
  }
  $('ehTargets').innerHTML=rows.slice(0,100).map(p=>{const located=p.x!=null&&p.y!=null&&p.x!==''&&p.y!=='';const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId);return `<button type="button" class="eh-target" data-eh-id="${esc(p._sourceId)}" ${located?'':'disabled'} onclick="selectEnemyTarget('${esc(p._sourceId)}')" style="text-align:left;color:inherit;font:inherit;width:100%;cursor:${located?'pointer':'not-allowed'};opacity:${located?1:.65};${chosen?'border:2px solid #39e6ff;box-shadow:0 0 12px #39e6ff55;':''}"><b>${esc(p.nick_name||p.name||'Player')}</b><br><small>${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'Alleanza non indicata')} · ${located?`X ${esc(p.x)} / Y ${esc(p.y)}`:'Coordinate non disponibili'}</small><br><small>Potenza: ${esc(fmt(p.power??p.score))} · Fornace: ${esc(p.furnace_level??'—')}</small></button>`}).join('')||'<div class="muted">Nessun bersaglio corrispondente.</div>';
  applyEnemyMapView();
