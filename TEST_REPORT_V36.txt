@@ -1,0 +1,19 @@
+THE FROZEN FRONTIER – V36
+BY FORTUNO
+
+MODIFICA HERO PRINCIPALE
+- Rimossa dalla fotografia desktop la fascia promozionale “IN ARRIVO IL 21 DICEMBRE” e la riga “GENERAZIONE 10 • GREGORY • BLANCHETTE • FREYA”.
+- Conservata la composizione principale con i tre eroi, il titolo THE FROZEN FRONTIER, il testo descrittivo e i pulsanti di navigazione.
+- Aggiornato state2466-hero.webp mantenendo il nome del file e il rapporto d'aspetto usato dal sito.
+- L'immagine verticale mobile state2466-hero-mobile.webp è stata lasciata invariata: non conteneva la fascia promozionale.
+
+ENEMY HUNT
+- Conservata integralmente la versione V35 e i suoi file applicativi. Nessuna modifica al recupero dati, alle coordinate o al server in questa build.
+- Il comportamento di centratura/zoom va ancora verificato e corretto sulla base dei test reali: questa build non dichiara risolto il problema.
+
+FILE
+- index.html: invariato rispetto a V35
+- server.js: invariato rispetto a V35
+- package.json/render.yaml: invariati rispetto a V35 (se presenti nel pacchetto)
+- state2466-hero.webp: sostituito
+- state2466-hero-mobile.webp: invariato
