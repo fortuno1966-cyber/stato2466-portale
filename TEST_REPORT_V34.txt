@@ -1,0 +1,18 @@
+THE FROZEN FRONTIER — V34 ENEMY HUNT TARGET FOCUS
+
+Base: V33 ENEMY HUNT ZOOM.
+
+Interventi esclusivamente in index.html:
+- Selezione bersaglio dall'elenco e dalla mappa con centratura sul punto scelto.
+- Zoom automatico a 8x quando si seleziona un giocatore con coordinate reali.
+- Indicatore del bersaglio selezionato con doppio anello luminoso e riquadro nickname + coordinate X/Y.
+- Griglia tattica X/Y più leggibile e punti non selezionati più piccoli.
+- Rimosso il rischio di etichette SVG sovradimensionate tramite stili espliciti.
+- Superficie mappa portata a 460px di altezza.
+- MOSTRA TUTTI ripristina la vista globale e deseleziona il bersaglio.
+
+Integrità:
+- server.js, package.json, render.yaml e immagini mantenuti invariati rispetto alla V33.
+- Sintassi JavaScript verificata con node --check.
+- Il pacchetto non è stato testato sul servizio Render: verificare in ambiente live dopo il caricamento.
+- Le coordinate restano esclusivamente quelle fornite da Whiteout Stats; nessuna coordinata viene stimata.
