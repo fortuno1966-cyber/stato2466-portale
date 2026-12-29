@@ -1,0 +1,25 @@
+THE FROZEN FRONTIER — V33 ENEMY HUNT ZOOM
+
+Base: V32 ENEMY HUNT CLICK TO MAP.
+Scope: isolated changes to ENEMY HUNT map interaction only.
+
+Implemented:
+- Zoom control from 1x to 12x, with slider and +/- buttons.
+- Selecting a player in the target list automatically zooms in (at least 5x) and centers the view on that player's real X/Y position.
+- Selected target is drawn last, with a larger cyan glowing marker and visible name label, to distinguish it from overlapping markers.
+- Selecting a marker on the map continues to select the corresponding target.
+- MOSTRA TUTTI resets zoom and selection.
+- Zooming manually keeps the selected player centered.
+
+Preserved unchanged from V32:
+- server.js and all API proxy behavior.
+- Whiteout Stats integration and API key handling.
+- Ranking retrieval, bulk player lookup, coordinate recovery and filters.
+- All other portal sections and existing assets.
+
+Checks:
+- JavaScript syntax check (node --check): passed.
+- server.js byte-for-byte unchanged from V32.
+- ZIP integrity check: passed.
+- Live API / browser interaction test: not performed in this local package; must be checked after deployment.
+- No GitHub commit or Render deployment performed.
