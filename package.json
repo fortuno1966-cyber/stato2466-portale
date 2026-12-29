@@ -1,8 +1,8 @@
 {
   "name": "state-2466-community-portal",
-  "version": "29.0.0",
+  "version": "30.1.0",
   "private": true,
-  "description": "The Frozen Frontier — State 2466 community portal by FORTUNO · V29 official state events calendar",
+  "description": "The Frozen Frontier — State 2466 community portal by FORTUNO · V30.1 Enemy Hunt bulk-profile parsing and coordinate recovery",
   "scripts": {
     "start": "node server.js"
   },

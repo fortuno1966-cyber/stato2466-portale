@@ -1,0 +1,27 @@
+THE FROZEN FRONTIER — V30.1 ENEMY HUNT COORDINATE FIX
+Controlli locali eseguiti il 29/12/2026
+
+Base: archivio V29 fornito dall'utente.
+
+Interventi V30 e correzione V30.1 dopo audit:
+- corretta la ricerca dei profili bulk: ogni profilo viene indicizzato con chief_id, uid e fid, evitando mancate corrispondenze quando la richiesta usa UID;
+- aggiunto collegamento ENEMY HUNT nella navigazione;
+- aggiunto filtro Potenza minima;
+- corretta la lettura delle risposte bulk Whiteout Stats: i profili annidati nel campo `player` vengono ora estratti prima dell’associazione per Chief ID, UID e FID;
+- aggiunto `wait=20` alla richiesta bulk per consentire alla fonte di completare gli aggiornamenti in corso;
+- il report di stato mostra anche il numero di profili effettivamente ricevuti.
+
+Verifiche:
+- sintassi server.js: superata con node --check;
+- sintassi JavaScript inline di index.html: superata con node --check;
+- integrità ZIP: da verificare alla creazione;
+- nessuna modifica alle funzioni preesistenti di V29 intenzionalmente effettuata.
+- La correzione è preparata in una copia locale; nessun commit GitHub o deploy Render è stato eseguito.
+
+Limiti e collaudo residuo:
+- non è stato eseguito un test live contro Whiteout Stats perché la chiave API è configurata esclusivamente nell'ambiente Render;
+- la scansione iniziale copre al massimo 100 record della classifica scelta, non tutti i giocatori dello Stato 2486;
+- la visualizzazione è un grafico tattico X/Y basato sulle coordinate restituite dall'API, non una riproduzione cartografica completa della mappa di gioco;
+- resta necessario un nuovo collaudo live su Render per confermare quante coordinate la fonte restituisce effettivamente. Il recupero non può essere garantito se Whiteout Stats non dispone delle coordinate per singoli giocatori.
+
+Nessun commit GitHub o deploy Render è stato eseguito.

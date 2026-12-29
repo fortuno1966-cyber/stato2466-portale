@@ -472,16 +472,20 @@ async function loadEnemyHunt(){
   for(let i=0;i<refs.length;i+=50){
    const batch=refs.slice(i,i+50), chief=batch.filter(x=>x.type==='chief_id'), uid=batch.filter(x=>x.type==='uid');
    for(const group of [chief,uid])if(group.length){
-    try{const d=await getJSON(`/api/players?ids=${group.map(x=>encodeURIComponent(x.id)).join(',')}&id_type=${group[0].type}`);const list=Array.isArray(d.players)?d.players:(Array.isArray(d.data?.players)?d.data.players:[]);found.push(...list)}catch(e){errors.push(e.message)}
+    try{const d=await getJSON(`/api/players?ids=${group.map(x=>encodeURIComponent(x.id)).join(',')}&id_type=${group[0].type}`);const list=Array.isArray(d.players)?d.players:(Array.isArray(d.data?.players)?d.data.players:(Array.isArray(d.results)?d.results:[]));found.push(...list)}catch(e){errors.push(e.message)}
    }
   }
+  // Whiteout Stats may wrap each bulk result like a single-player response:
+  // { player: { chief_id, uid, x, y, ... }, refresh, ... }.
+  // Unwrap it before indexing, while retaining outer metadata for diagnostics.
+  const profiles=found.map(item=>{const profile=item?.player||item?.data?.player||item?.data||item;return {...(item&&typeof item==='object'?item:{}),...(profile&&typeof profile==='object'?profile:{})}});
   const byId=new Map();
-  for(const p of found){for(const key of [p.chief_id,p.uid,p.fid])if(key!=null&&key!=='')byId.set(String(key),p)}
+  for(const p of profiles){for(const key of [p.chief_id,p.uid,p.fid])if(key!=null&&key!=='')byId.set(String(key),p)}
   window.enemyHuntRows=refs.map(x=>{const p=byId.get(String(x.id))||{};return {...x.r,...p,_sourceId:String(x.id)}});
   const alliances=[...new Set(window.enemyHuntRows.map(p=>p.alliance?.abbr||p.alliance_abbr||p.abbr).filter(Boolean))].sort();
   $('ehAlliance').innerHTML='<option value="">Tutte le alleanze</option>'+alliances.map(a=>`<option value="${esc(a)}">${esc(a)}</option>`).join('');
   const located=window.enemyHuntRows.filter(p=>Number.isFinite(Number(p.x))&&Number.isFinite(Number(p.y))&&p.x!==''&&p.y!=='').length;
-  status.textContent=`Fonte: Whiteout Stats · Classifica ${board} · ${window.enemyHuntRows.length} record elaborati${errors.length?' · alcuni batch non disponibili':''}.`;
+  status.textContent=`Fonte: Whiteout Stats · Classifica ${board} · ${window.enemyHuntRows.length} record elaborati · ${profiles.length} profili ricevuti${errors.length?' · alcuni batch non disponibili':''}.`;
   $('ehTotal').textContent=window.enemyHuntRows.length;$('ehLocated').textContent=located;$('ehMissing').textContent=window.enemyHuntRows.length-located;
   renderEnemyHunt();
  }catch(e){status.textContent=`Impossibile completare la scansione: ${e.message}`;$('ehMap').innerHTML='<text x="450" y="225" text-anchor="middle">Dati non disponibili</text>'}

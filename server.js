@@ -130,7 +130,7 @@ const server=http.createServer(async(req,res)=>{
       if (!ids.length || ids.length>50 || ids.some(x=>!/^\d{1,24}$/.test(x))) throw fail(400,'INVALID_PLAYER_IDS','Inserisci da 1 a 50 ID numerici validi.');
       const idType=u.searchParams.get('id_type')||'chief_id';
       if (!['chief_id','uid'].includes(idType)) throw fail(400,'INVALID_ID_TYPE','Tipo ID giocatore non valido.');
-      const q=new URLSearchParams({ids:ids.join(','),id_type:idType,include:'base'});
+      const q=new URLSearchParams({ids:ids.join(','),id_type:idType,include:'base',wait:'20'});
       return send(res,200,await upstream(`/players?${q.toString()}`,60000));
     }
     const player=u.pathname.match(/^\/api\/players\/(\d+)$/);
