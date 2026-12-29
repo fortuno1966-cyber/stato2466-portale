@@ -1,0 +1,18 @@
+THE FROZEN FRONTIER — V31 ENEMY HUNT COORDINATE RECOVERY
+
+Changes:
+- Retains the V30 bulk rank/profile retrieval.
+- When bulk profile data lacks X/Y, retries the individual player endpoint already used by the portal profile view.
+- Uses batches of 8 concurrent individual lookups to avoid a single burst of 100 requests.
+- Only plots coordinates actually returned by Whiteout Stats; missing coordinates remain missing.
+- No changes to the API key, existing portal sections, or deployment configuration.
+
+Checks performed:
+- server.js syntax: PASS
+- inline JavaScript syntax: PASS
+- ZIP integrity: to be verified after packaging
+
+Important:
+- Live verification requires deployment to Render and a fresh Enemy Hunt scan.
+- The API may still return no coordinates for players whose current location is not available from Whiteout Stats.
+- No GitHub commit or Render deployment was performed.
