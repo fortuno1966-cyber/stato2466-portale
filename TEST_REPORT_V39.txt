@@ -1,0 +1,24 @@
+THE FROZEN FRONTIER — V39 ENEMY HUNT TOP 50 + MANUAL REFRESH
+
+Base di lavoro: pacchetto V38 REAL MAP COORDINATES fornito nella sessione.
+
+Modifiche isolate a ENEMY HUNT:
+- Classifica limitata ai primi 50 record per la graduatoria selezionata (Potenza predefinita, con Uccisioni e Fornace ancora selezionabili).
+- Aggiunto il pulsante AGGIORNA POSIZIONI: nessun aggiornamento automatico o timer aggiunto.
+- La scansione manuale confronta le coordinate con la scansione precedente nella stessa sessione e segnala gli spostamenti rilevati.
+- Mostra data e ora dell'ultimo controllo riuscito.
+- Se l'aggiornamento fallisce, mantiene in pagina i dati precedenti.
+- La ricerca continua a usare le coordinate reali restituite da Whiteout Stats e il collegamento alla mappa geografica ufficiale.
+
+Limiti e note:
+- La prima opzione resta Top 50 per Potenza. Le altre graduatorie restano disponibili, ma anch'esse limitate a 50.
+- L'aggiornamento manuale non garantisce coordinate live: dipende dalla freschezza dei dati restituiti da Whiteout Stats e dalla cache del proxy.
+- Le richieste aggiuntive per profilo singolo restano limitate ai record per cui il recupero bulk non fornisce coordinate.
+- Il confronto degli spostamenti è disponibile nella sessione corrente; non è uno storico persistente dopo il ricaricamento della pagina.
+
+Verifiche locali:
+- Sintassi JavaScript: superata con node --check.
+- Server.js, package.json, render.yaml e immagini: mantenuti invariati rispetto al pacchetto V38 estratto.
+- Archivio ZIP: integrità verificata.
+
+Non caricato su GitHub e non distribuito su Render. Prima del commit, caricare soltanto index.html e TEST_REPORT_V39.txt nel branch main, dopo aver verificato lo screenshot della schermata GitHub.
