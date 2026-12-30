@@ -1,0 +1,13 @@
+THE FROZEN FRONTIER — V38 REAL MAP COORDINATES
+
+Modifica isolata rispetto alla V37:
+- ENEMY HUNT apre la mappa geografica ufficiale Whiteout Stats con kid, x e y del bersaglio selezionato.
+- Aggiunge aid e tag dell’alleanza quando questi campi sono presenti nei dati restituiti dall’API.
+- Non inventa coordinate o identificativi di alleanza mancanti.
+- Mantiene invariati server.js, package.json, render.yaml, immagini e pipeline di recupero delle 95 coordinate.
+
+Nota di verifica:
+Il collegamento usa il formato osservato nel browser dell’utente: /map?kid=...&x=...&y=...&aid=...&tag=... .
+L’API documentata finora non garantisce che aid sia presente in ogni record profilo; in tal caso il link viene aperto con coordinate e tag disponibili e segnala l’assenza dell’ID alleanza.
+
+Non ancora verificato live su Render. Caricare soltanto index.html e questo file di rapporto nel branch main, dopo aver controllato lo screenshot prima del commit.

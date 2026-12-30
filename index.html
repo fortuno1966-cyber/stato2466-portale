@@ -583,11 +583,19 @@ function copyEnemyLookup(){
 }
 function openEnemyRealMap(){
  const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(window.enemyHuntSelectedId)); if(!p)return;
- const url='https://whiteoutstats.com/map?kid=2486';
+ if(!Number.isFinite(Number(p.x))||!Number.isFinite(Number(p.y))||p.x===''||p.y===''){
+  $('ehStatus').textContent='Coordinate non disponibili: impossibile aprire la posizione sulla mappa reale.';return;
+ }
+ // Whiteout Stats map deep-link: state + exact player coordinates + alliance context.
+ const kid=Number(p.kid)||2486;
+ const params=new URLSearchParams({kid:String(kid),x:String(Number(p.x)),y:String(Number(p.y))});
+ const tag=String(p.alliance?.abbr||p.alliance_abbr||p.abbr||p.alliance?.tag||'').trim();
+ const aid=p.alliance?.aid??p.alliance?.id??p.alliance_id??p.aid??p.alliance?.alliance_id;
+ if(aid!=null&&String(aid).trim()!=='')params.set('aid',String(aid).trim());
+ if(tag)params.set('tag',tag);
+ const url='https://www.whiteoutstats.com/map?'+params.toString();
  window.open(url,'_blank','noopener');
- const value=enemyLookupValue(p);
- if(value && navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>$('ehStatus').textContent=`Mappa reale aperta. Identificativo ${value} copiato: nella mappa incollalo nel filtro Player (Nome o UID).`).catch(()=>$('ehStatus').textContent=`Mappa reale aperta. Cerca ${p.nick_name||p.name||value} nel filtro Player (Nome o UID).`);}
- else $('ehStatus').textContent=`Mappa reale aperta. Cerca ${p.nick_name||p.name||'il giocatore'} nel filtro Player (Nome o UID).`;
+ $('ehStatus').textContent=`Mappa reale Whiteout Stats aperta su ${p.nick_name||p.name||'giocatore'} · X ${p.x}, Y ${p.y}${tag?' · Alleanza '+tag:''}${aid==null?' · ID alleanza non restituito dalla fonte':''}.`;
 }
 function renderEnemyHunt(){
  const q=($('ehSearch').value||'').trim().toLowerCase(),a=$('ehAlliance').value,minPower=Number($('ehMinPower').value||0);
