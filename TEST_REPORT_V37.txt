@@ -1,0 +1,28 @@
+THE FROZEN FRONTIER — V37 REAL MAP HANDOFF
+
+Obiettivo
+ENEMY HUNT non disegna più una falsa mappa tattica SVG. La selezione del bersaglio mostra nickname, coordinate e un comando per aprire la cartografia originale Whiteout Stats dello Stato 2486.
+
+Funzionamento
+- La scansione e il recupero coordinate V36 restano invariati.
+- Selezionando un giocatore con coordinate si attiva il pannello bersaglio.
+- APRI MAPPA REALE apre https://whiteoutstats.com/map?kid=2486 e copia l'identificativo (UID, Chief ID, FID o nickname) negli appunti, se il browser lo consente.
+- Nella mappa ufficiale l'utente incolla il valore nel filtro Player (Nome o UID), quindi usa la cartografia, il trascinamento e lo zoom originali.
+- COPIA NOME / UID consente di ripetere la copia manualmente.
+
+Limite verificato
+La pagina pubblica della mappa documenta il filtro Player (Name or UID), il pan e lo zoom, ma non documenta un parametro URL per centrare automaticamente una coppia X/Y. V37 non inventa un parametro non verificato: apre la mappa reale e prepara l'identificativo per la ricerca integrata.
+
+File modificati
+- v34work/index.html
+- TEST_REPORT_V37.txt
+
+Server.js, package.json, render.yaml e gli asset restano invariati rispetto alla V36.
+
+Verifiche locali
+- Integrità ZIP
+- Presenza di markup e funzioni per la mappa reale
+- Assenza dei riferimenti DOM ehMap nel flusso di caricamento e rendering aggiornato
+- Nessuna modifica al recupero dati API / coordinate
+
+Non ancora verificato su Render: il deploy deve essere testato dopo il caricamento su GitHub.

@@ -348,9 +348,15 @@ header, .modal, .toast { -webkit-backdrop-filter: none !important; backdrop-filt
 <div class="eh-controls"><select id="ehBoard"><option value="personal_power">Top 100 · Potenza</option><option value="kills">Top 100 · Uccisioni</option><option value="furnace">Top 100 · Fornace</option></select><button class="btn" type="button" onclick="loadEnemyHunt()">CARICA BERSAGLI 2486</button><input id="ehSearch" placeholder="Filtra nickname / alleanza" oninput="renderEnemyHunt()"><input id="ehMinPower" type="number" min="0" step="1000000" placeholder="Potenza minima" oninput="renderEnemyHunt()"><select id="ehAlliance"><option value="">Tutte le alleanze</option></select></div>
 <div class="eh-stats"><div class="eh-stat"><small>IDENTIFICATI</small><b id="ehTotal">—</b></div><div class="eh-stat"><small>CON COORDINATE</small><b id="ehLocated">—</b></div><div class="eh-stat"><small>SENZA COORDINATE</small><b id="ehMissing">—</b></div></div>
 <div id="ehStatus" class="muted">Premi “CARICA BERSAGLI 2486” per interrogare la classifica e recuperare le coordinate disponibili.</div>
-<div class="eh-zoom"><button class="btn secondary" type="button" onclick="changeEnemyZoom(-1)" aria-label="Riduci zoom">−</button><label for="ehZoom">ZOOM</label><input id="ehZoom" type="range" min="1" max="12" step="1" value="1" oninput="setEnemyZoom(this.value)"><b id="ehZoomValue">1×</b><button class="btn secondary" type="button" onclick="changeEnemyZoom(1)" aria-label="Aumenta zoom">+</button><button class="btn secondary" type="button" onclick="resetEnemyMapView()">MOSTRA TUTTI</button></div>
-<div id="ehSelectedInfo" class="eh-selected-info" aria-live="polite"><b id="ehSelectedName"></b><span id="ehSelectedCoords"></span></div>
-<svg id="ehMap" class="eh-map" viewBox="0 0 900 460" role="img" aria-label="Mappa tattica basata sulle coordinate X e Y restituite dalla fonte"><text x="450" y="225" text-anchor="middle">In attesa dei dati reali</text></svg>
+<div class="eh-realmap-intro" style="margin:12px 0;padding:14px;border:1px solid #39e6ff66;border-radius:10px;background:linear-gradient(110deg,#082d40,#101d2a)">
+<b style="display:block;color:#62eaff;margin-bottom:5px">MAPPA REALE WHITEOUT STATS</b>
+<span class="muted">Seleziona un avversario nell'elenco. Apriremo la cartografia originale dello Stato 2486; potrai cercarlo nel filtro Player (Nome o UID) e usare lo zoom e la rotellina del mouse di Whiteout Stats.</span>
+</div>
+<div id="ehSelectedInfo" class="eh-selected-info" aria-live="polite" style="flex-wrap:wrap">
+<div style="display:flex;flex-direction:column;gap:4px;min-width:180px"><b id="ehSelectedName"></b><span id="ehSelectedCoords"></span><small id="ehSelectedLookup" style="color:#c3d6e0"></small></div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" onclick="openEnemyRealMap()">APRI MAPPA REALE ↗</button><button class="btn secondary" type="button" onclick="copyEnemyLookup()">COPIA NOME / UID</button></div>
+</div>
+<div class="eh-map-placeholder" style="min-height:110px;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;border:1px dashed #527184;border-radius:10px;background:#0b1822;color:#b9d8e8">La mappa geografica viene aperta direttamente su Whiteout Stats, non simulata in questo portale.</div>
 <div class="eh-warn">Copertura limitata: la prima scansione usa la classifica selezionata (massimo 100 giocatori). Non rappresenta l’intero Stato 2486. Le coordinate mancanti non vengono stimate.</div>
 <div id="ehTargets" class="eh-list"></div>
 </section>
@@ -465,7 +471,7 @@ function toggleCollapsible(contentId,buttonId,showLabel,hideLabel){const content
 // ENEMY HUNT — isolated from existing V29 intelligence flows.
 window.enemyHuntRows=[];
 async function loadEnemyHunt(){
- const status=$('ehStatus'),board=$('ehBoard').value;status.textContent='Recupero classifica 2486…';$('ehTargets').innerHTML='';$('ehMap').innerHTML='<text x="450" y="225" text-anchor="middle">Recupero dati…</text>';
+ const status=$('ehStatus'),board=$('ehBoard').value;status.textContent='Recupero classifica 2486…';$('ehTargets').innerHTML='';
  try{
   const rank=await getJSON(`/api/states/2486/ranks?board=${encodeURIComponent(board)}&limit=100`), rows=rowsOf(rank);
   const refs=rows.map(r=>({r,id:r.chief_id||r.uid,type:r.chief_id?'chief_id':'uid'})).filter(x=>x.id!=null);
@@ -498,7 +504,7 @@ async function loadEnemyHunt(){
   status.textContent=`Fonte: Whiteout Stats · Classifica ${board} · ${window.enemyHuntRows.length} record elaborati${errors.length?' · alcuni batch non disponibili':''}.`;
   $('ehTotal').textContent=window.enemyHuntRows.length;$('ehLocated').textContent=located;$('ehMissing').textContent=window.enemyHuntRows.length-located;
   renderEnemyHunt();
- }catch(e){status.textContent=`Impossibile completare la scansione: ${e.message}`;$('ehMap').innerHTML='<text x="450" y="225" text-anchor="middle">Dati non disponibili</text>'}
+ }catch(e){status.textContent=`Impossibile completare la scansione: ${e.message}`}
 }
 window.enemyHuntSelectedId=null;
 window.enemyHuntZoom=1;
@@ -554,4 +560,42 @@ function renderEnemyHunt(){
  $('ehTargets').innerHTML=rows.slice(0,100).map(p=>{const located=p.x!=null&&p.y!=null&&p.x!==''&&p.y!=='';const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId);return `<button type="button" class="eh-target" data-eh-id="${esc(p._sourceId)}" ${located?'':'disabled'} onclick="selectEnemyTarget('${esc(p._sourceId)}')" style="text-align:left;color:inherit;font:inherit;width:100%;cursor:${located?'pointer':'not-allowed'};opacity:${located?1:.65};${chosen?'border:2px solid #39e6ff;box-shadow:0 0 12px #39e6ff55;':''}"><b>${esc(p.nick_name||p.name||'Player')}</b><br><small>${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'Alleanza non indicata')} · ${located?`X ${esc(p.x)} / Y ${esc(p.y)}`:'Coordinate non disponibili'}</small><br><small>Potenza: ${esc(fmt(p.power??p.score))} · Fornace: ${esc(p.furnace_level??'—')}</small></button>`}).join('')||'<div class="muted">Nessun bersaglio corrispondente.</div>';
  applyEnemyMapView();
 }
+
+// V37: real Whiteout Stats map hand-off. Keep the existing verified data retrieval pipeline.
+window.enemyHuntSelectedId = window.enemyHuntSelectedId || null;
+function enemyLookupValue(p){ return String(p?.uid || p?.chief_id || p?.fid || p?.nick_name || p?.name || '').trim(); }
+function selectEnemyTarget(id){
+ const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(id));
+ if(!p || p.x==null || p.y==null || p.x==='' || p.y===''){ $('ehStatus').textContent='Coordinate non disponibili per questo giocatore.'; return; }
+ window.enemyHuntSelectedId=String(id);
+ const info=$('ehSelectedInfo'); info.classList.add('active');
+ $('ehSelectedName').textContent=p.nick_name||p.name||'Giocatore';
+ $('ehSelectedCoords').textContent=`X ${p.x} · Y ${p.y}`;
+ const lookup=enemyLookupValue(p);
+ $('ehSelectedLookup').textContent=lookup?`Ricerca Whiteout Stats: ${lookup}`:'Ricerca tramite nickname';
+ document.querySelectorAll('.eh-target').forEach(el=>{el.style.border=String(el.dataset.ehId)===String(id)?'2px solid #39e6ff':'';el.style.boxShadow=String(el.dataset.ehId)===String(id)?'0 0 12px #39e6ff55':'';});
+}
+function copyEnemyLookup(){
+ const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(window.enemyHuntSelectedId)); if(!p)return;
+ const value=enemyLookupValue(p); if(!value){$('ehStatus').textContent='Nome e identificativo non disponibili.';return;}
+ if(navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>$('ehStatus').textContent=`Identificativo copiato: ${value}. Incollalo nel filtro Player della mappa Whiteout Stats.`).catch(()=>$('ehStatus').textContent=`Copia manualmente questo identificativo: ${value}`);}
+ else $('ehStatus').textContent=`Copia manualmente questo identificativo: ${value}`;
+}
+function openEnemyRealMap(){
+ const p=(window.enemyHuntRows||[]).find(x=>String(x._sourceId)===String(window.enemyHuntSelectedId)); if(!p)return;
+ const url='https://whiteoutstats.com/map?kid=2486';
+ window.open(url,'_blank','noopener');
+ const value=enemyLookupValue(p);
+ if(value && navigator.clipboard?.writeText){navigator.clipboard.writeText(value).then(()=>$('ehStatus').textContent=`Mappa reale aperta. Identificativo ${value} copiato: nella mappa incollalo nel filtro Player (Nome o UID).`).catch(()=>$('ehStatus').textContent=`Mappa reale aperta. Cerca ${p.nick_name||p.name||value} nel filtro Player (Nome o UID).`);}
+ else $('ehStatus').textContent=`Mappa reale aperta. Cerca ${p.nick_name||p.name||'il giocatore'} nel filtro Player (Nome o UID).`;
+}
+function renderEnemyHunt(){
+ const q=($('ehSearch').value||'').trim().toLowerCase(),a=$('ehAlliance').value,minPower=Number($('ehMinPower').value||0);
+ const all=window.enemyHuntRows||[],rows=all.filter(p=>(!q||`${p.nick_name||p.name||''} ${p.alliance?.abbr||p.alliance_abbr||p.abbr||''}`.toLowerCase().includes(q))&&(!a||(p.alliance?.abbr||p.alliance_abbr||p.abbr)===a)&&Number(p.power??p.score??0)>=minPower);
+ const located=rows.filter(p=>p.x!=null&&p.y!=null&&p.x!==''&&p.y!=='');
+ $('ehTargets').innerHTML=rows.slice(0,100).map(p=>{const has=p.x!=null&&p.y!=null&&p.x!==''&&p.y!=='';const chosen=String(p._sourceId)===String(window.enemyHuntSelectedId);return `<button type="button" class="eh-target" data-eh-id="${esc(p._sourceId)}" ${has?'':'disabled'} onclick="selectEnemyTarget('${esc(p._sourceId)}')" style="text-align:left;color:inherit;font:inherit;width:100%;cursor:${has?'pointer':'not-allowed'};opacity:${has?1:.65};${chosen?'border:2px solid #39e6ff;box-shadow:0 0 12px #39e6ff55;':''}"><b>${esc(p.nick_name||p.name||'Player')}</b><br><small>${esc(p.alliance?.abbr||p.alliance_abbr||p.abbr||'Alleanza non indicata')} · ${has?`X ${esc(p.x)} / Y ${esc(p.y)}`:'Coordinate non disponibili'}</small><br><small>Potenza: ${esc(fmt(p.power??p.score))} · Fornace: ${esc(p.furnace_level??'—')}</small></button>`}).join('')||'<div class="muted">Nessun bersaglio corrispondente.</div>';
+ if(window.enemyHuntSelectedId && !rows.some(p=>String(p._sourceId)===String(window.enemyHuntSelectedId))){window.enemyHuntSelectedId=null;$('ehSelectedInfo').classList.remove('active');}
+ $('ehLocated').textContent=located.length; $('ehMissing').textContent=rows.length-located.length; $('ehTotal').textContent=rows.length;
+}
+
 </script></body></html>
