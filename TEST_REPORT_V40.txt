@@ -1,0 +1,18 @@
+THE FROZEN FRONTIER — V40 LANGUAGE UPDATE
+
+Base: V39 (ENEMY HUNT Top 50, manual position refresh)
+Scope: main language dictionary and language-switch integration.
+
+Checks performed:
+- 11 language dictionaries present: de, en, es, fr, it, ko, pl, pt, ru, tr, zh.
+- Main dictionary: 105 entries per language.
+- HTML data-i references: 80; missing keys: 0.
+- data-intel references: 20; unmatched key names in scan: 0.
+- JavaScript syntax: PASS (node --check).
+- Required core files present: PASS.
+- server.js, package.json, render.yaml and original image assets retained from V39 without edits.
+
+Notes:
+- This is a local package; it has not been deployed to Render.
+- Some dynamically generated legacy labels and source-provided/player data may remain in their original language. This is a practical language-coverage improvement, not a guarantee of 100% localization of every future API value.
+- No automatic refresh behavior was added; V39 manual refresh behavior is preserved.
