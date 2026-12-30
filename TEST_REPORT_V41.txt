@@ -1,0 +1,20 @@
+THE FROZEN FRONTIER — V41 RANKING LANGUAGE FIX
+Date: 30/12/2026
+
+Scope
+- Corrected the two ranking dropdowns: State Rankings (rankBoard) and INTELLIGENCE SVS (intelBoard).
+- Added translated labels for personal power, alliance power, alliance kills, kills, furnace, hero power, troop power, chief gear, pets, transfer score and labyrinth.
+- Added support for all 11 site languages: Italian, English, Spanish, French, German, Portuguese, Russian, Turkish, Polish, Chinese and Korean.
+- Dropdown labels are refreshed by the existing language-change flow.
+
+Validation
+- JavaScript syntax checked with Node.js: PASS.
+- Both dropdown IDs found: PASS.
+- Translation table includes all 11 languages and all 11 ranking keys: PASS.
+- Existing V40 server.js, package.json, render.yaml and image assets retained unchanged.
+- Not yet deployed to GitHub/Render. Live browser verification remains pending.
+
+Upload guidance
+- Replace index.html in GitHub main with this package's index.html.
+- Add/replace TEST_REPORT_V41.txt.
+- Do not replace server.js, package.json, render.yaml or image assets.
